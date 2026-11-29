@@ -1,0 +1,4061 @@
+DATA STRUCTURES PRACTICALS
+SOURCE CODES WITH THEIR ALGORITHMS
+
+Each practical contains the source code from the supplied code file,
+followed immediately by its corresponding algorithm from the supplied
+algorithm file. Source code is reproduced without rewriting.
+
+==============================================================================
+PRACTICAL 1
+1st practical as basic menu.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+using namespace std;
+
+class Student
+{
+private:
+    int roll;
+    string name;
+    float marks;
+
+public:
+    void accept();
+    void display();
+    int getRoll();
+
+    void updateRoll();
+    void updateName();
+    void updateMarks();
+};
+
+void Student::accept()
+{
+    cout << "Enter Roll No: ";
+    cin >> roll;
+
+    cout << "Enter Name: ";
+    cin >> name;
+
+    cout << "Enter Marks: ";
+    cin >> marks;
+}
+
+void Student::display()
+{
+    cout << roll << "\t" << name << "\t" << marks << endl;
+}
+
+int Student::getRoll()
+{
+    return roll;
+}
+
+void Student::updateRoll()
+{
+    cout << "Enter New Roll No: ";
+    cin >> roll;
+}
+
+void Student::updateName()
+{
+    cout << "Enter New Name: ";
+    cin >> name;
+}
+
+void Student::updateMarks()
+{
+    cout << "Enter New Marks: ";
+    cin >> marks;
+}
+
+int main()
+{
+    Student s[20];
+    int n = 0, choice, m, roll, ch;
+    bool found;
+
+    do
+    {
+        cout << "\nMENU \n";
+        cout << "1. Accept Students\n";
+        cout << "2. Display Students\n";
+        cout << "3. Insert Student\n";
+        cout << "4. Update Student\n";
+        cout << "5. Delete Student\n";
+        cout << "6. Exit\n";
+        cout << "Enter Choice: ";
+        cin >> choice;
+
+        switch(choice)
+        {
+            case 1:
+
+                cout << "Enter Number of Students: ";
+                cin >> m;
+
+                for(int i = 0; i < m; i++)
+                {
+                    cout << "\nEnter Details of Student " << i + 1 << endl;
+                    s[n].accept();
+                    n++;
+                }
+
+                cout << "Students Accepted Successfully!\n";
+                break;
+
+            case 2:
+
+                if(n == 0)
+                {
+                    cout << "No Records Found!\n";
+                }
+                else
+                {
+                    cout << "\nRoll\tName\tMarks\n";
+
+                    for(int i = 0; i < n; i++)
+                    {
+                        s[i].display();
+                    }
+                }
+
+                break;
+
+            case 3:
+
+                if(n < 20)
+                {
+                    cout << "\nEnter Details of New Student\n";
+                    s[n].accept();
+                    n++;
+
+                    cout << "Student Inserted Successfully!\n";
+                }
+                else
+                {
+                    cout << "Database Full!\n";
+                }
+
+                break;
+
+            case 4:
+
+                cout << "Enter Roll No to Update: ";
+                cin >> roll;
+
+                found = false;
+
+                for(int i = 0; i < n; i++)
+                {
+                    if(s[i].getRoll() == roll)
+                    {
+                        found = true;
+
+                        do
+                        {
+                            cout << "\nUPDATE MENU \n";
+                            cout << "1. Update Roll No\n";
+                            cout << "2. Update Name\n";
+                            cout << "3. Update Marks\n";
+                            cout << "4. Display Student\n";
+                            cout << "5. Exit Update\n";
+                            cout << "Enter Choice: ";
+                            cin >> ch;
+
+                            switch(ch)
+                            {
+                                case 1:
+                                    s[i].updateRoll();
+                                    break;
+
+                                case 2:
+                                    s[i].updateName();
+                                    break;
+
+                                case 3:
+                                    s[i].updateMarks();
+                                    break;
+
+                                case 4:
+                                    cout << "\nUpdated Record\n";
+                                    cout << "Roll\tName\tMarks\n";
+                                    s[i].display();
+                                    break;
+
+                                case 5:
+                                    cout << "Update Menu Closed.\n";
+                                    break;
+
+                                default:
+                                    cout << "Invalid Choice!\n";
+                            }
+
+                        }while(ch != 5);
+
+                        break;
+                    }
+                }
+
+                if(found == false)
+                {
+                    cout << "Student Not Found!\n";
+                }
+
+                break;
+
+            case 5:
+            {
+                
+
+                cout << "Enter Roll No to Delete: ";
+                cin >> roll;
+
+                found = false;
+
+                for(int i = 0; i < n; i++)
+                {
+                    if(s[i].getRoll() == roll)
+                    {
+                        found = true;
+
+                        
+                        for(int j = i; j < n - 1; j++)
+                        {
+                            s[j] = s[j + 1];
+                        }
+
+                        n--;
+
+                        cout << "Student Deleted Successfully!\n";
+
+                        break;
+                    }
+                }
+
+                if(found == false)
+                {
+                    cout << "Student Not Found!\n";
+                }
+
+                break;
+            }
+
+            case 6:
+
+                cout << "Program Ended.\n";
+                break;
+
+            default:
+
+                cout << "Invalid Choice!\n";
+        }
+
+    }while(choice != 6);
+
+    return 0;
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+1. STUDENT DATABASE USING CLASS AND ARRAY
+1. Start.
+2. Create a Student class with roll number, name and marks.
+3. Create an array to store student records.
+4. Display the menu and accept the user's choice.
+5. Accept: Read and store student details.
+6. Display: Show all student records.
+7. Insert: Add a new student if space is available.
+8. Update: Search by roll number and change the required details.
+9. Delete: Search by roll number, shift the remaining records left and reduce the count.
+10. Repeat the menu until Exit is selected.
+11. Stop.
+
+
+==============================================================================
+PRACTICAL 2
+2nd as sparse.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include<iostream>
+using namespace std;
+
+class Sparse
+{
+private:
+    int arr[20][20];
+    int row, col;
+
+public:
+    void Accept();
+    void Display();
+    void Triplet();
+    void Addition(Sparse s2);
+    void SimpleTranspose();
+    void FastTranspose();
+    void Multiplication(Sparse s2);
+};
+
+
+void Sparse::Accept()
+{
+    cout << "Enter the Rows: ";
+    cin >> row;
+
+    cout << "Enter the Columns: ";
+    cin >> col;
+
+    cout << "Enter the Matrix:\n";
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            cin >> arr[i][j];
+        }
+    }
+}
+
+
+void Sparse::Display()
+{
+    cout << "\nMatrix\n";
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            cout << arr[i][j] << " ";
+        }
+
+        cout << "\n";
+    }
+}
+
+
+void Sparse::Triplet()
+{
+    int count = 0;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(arr[i][j] != 0)
+            {
+                count++;
+            }
+        }
+    }
+
+    int A[100][3];
+
+    A[0][0] = row;
+    A[0][1] = col;
+    A[0][2] = count;
+
+    int k = 1;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(arr[i][j] != 0)
+            {
+                A[k][0] = i;
+                A[k][1] = j;
+                A[k][2] = arr[i][j];
+
+                k++;
+            }
+        }
+    }
+
+    cout << "\nTriplet Form:\n";
+    cout << "Row\tColumn\tValue\n";
+
+    for(int i = 0; i <= count; i++)
+    {
+        cout << A[i][0] << "\t"
+             << A[i][1] << "\t"
+             << A[i][2] << "\n";
+    }
+}
+
+
+void Sparse::Addition(Sparse s2)
+{
+    if(row != s2.row || col != s2.col)
+    {
+        cout << "\nAddition is not possible.";
+        cout << "\nRows and columns of both matrices must be same.\n";
+        return;
+    }
+
+    int A[100][3];
+    int B[100][3];
+    int C[200][3];
+
+    int countA = 0;
+    int countB = 0;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(arr[i][j] != 0)
+            {
+                countA++;
+            }
+        }
+    }
+
+    for(int i = 0; i < s2.row; i++)
+    {
+        for(int j = 0; j < s2.col; j++)
+        {
+            if(s2.arr[i][j] != 0)
+            {
+                countB++;
+            }
+        }
+    }
+
+    A[0][0] = row;
+    A[0][1] = col;
+    A[0][2] = countA;
+
+    B[0][0] = s2.row;
+    B[0][1] = s2.col;
+    B[0][2] = countB;
+
+    int k = 1;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(arr[i][j] != 0)
+            {
+                A[k][0] = i;
+                A[k][1] = j;
+                A[k][2] = arr[i][j];
+
+                k++;
+            }
+        }
+    }
+
+    k = 1;
+
+    for(int i = 0; i < s2.row; i++)
+    {
+        for(int j = 0; j < s2.col; j++)
+        {
+            if(s2.arr[i][j] != 0)
+            {
+                B[k][0] = i;
+                B[k][1] = j;
+                B[k][2] = s2.arr[i][j];
+
+                k++;
+            }
+        }
+    }
+
+    C[0][0] = row;
+    C[0][1] = col;
+    C[0][2] = 0;
+
+    int i = 1;
+    int j = 1;
+    int kResult = 1;
+
+    while(i <= countA && j <= countB)
+    {
+        if(A[i][0] == B[j][0] &&
+           A[i][1] == B[j][1])
+        {
+            int sum = A[i][2] + B[j][2];
+
+            if(sum != 0)
+            {
+                C[kResult][0] = A[i][0];
+                C[kResult][1] = A[i][1];
+                C[kResult][2] = sum;
+
+                kResult++;
+            }
+
+            i++;
+            j++;
+        }
+
+        else if(A[i][0] < B[j][0] ||
+               (A[i][0] == B[j][0] &&
+                A[i][1] < B[j][1]))
+        {
+            C[kResult][0] = A[i][0];
+            C[kResult][1] = A[i][1];
+            C[kResult][2] = A[i][2];
+
+            kResult++;
+            i++;
+        }
+
+        else
+        {
+            C[kResult][0] = B[j][0];
+            C[kResult][1] = B[j][1];
+            C[kResult][2] = B[j][2];
+
+            kResult++;
+            j++;
+        }
+    }
+
+    while(i <= countA)
+    {
+        C[kResult][0] = A[i][0];
+        C[kResult][1] = A[i][1];
+        C[kResult][2] = A[i][2];
+
+        kResult++;
+        i++;
+    }
+
+    while(j <= countB)
+    {
+        C[kResult][0] = B[j][0];
+        C[kResult][1] = B[j][1];
+        C[kResult][2] = B[j][2];
+
+        kResult++;
+        j++;
+    }
+
+    C[0][2] = kResult - 1;
+
+    cout << "\nAddition of Sparse Matrices:\n";
+    cout << "Row\tColumn\tValue\n";
+
+    for(int x = 0; x < kResult; x++)
+    {
+        cout << C[x][0] << "\t"
+             << C[x][1] << "\t"
+             << C[x][2] << "\n";
+    }
+}
+
+
+void Sparse::SimpleTranspose()
+{
+    int A[100][3];
+    int B[100][3];
+
+    int count = 0;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(arr[i][j] != 0)
+            {
+                count++;
+            }
+        }
+    }
+
+    A[0][0] = row;
+    A[0][1] = col;
+    A[0][2] = count;
+
+    int k = 1;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(arr[i][j] != 0)
+            {
+                A[k][0] = i;
+                A[k][1] = j;
+                A[k][2] = arr[i][j];
+
+                k++;
+            }
+        }
+    }
+
+    B[0][0] = col;
+    B[0][1] = row;
+    B[0][2] = count;
+
+    k = 1;
+
+    for(int j = 0; j < col; j++)
+    {
+        for(int i = 1; i <= count; i++)
+        {
+            if(A[i][1] == j)
+            {
+                B[k][0] = A[i][1];
+                B[k][1] = A[i][0];
+                B[k][2] = A[i][2];
+
+                k++;
+            }
+        }
+    }
+
+    cout << "\nSimple Transpose:\n";
+    cout << "Row\tColumn\tValue\n";
+
+    for(int i = 0; i <= count; i++)
+    {
+        cout << B[i][0] << "\t"
+             << B[i][1] << "\t"
+             << B[i][2] << "\n";
+    }
+}
+
+
+void Sparse::FastTranspose()
+{
+    int A[100][3];
+    int B[100][3];
+
+    int count = 0;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(arr[i][j] != 0)
+            {
+                count++;
+            }
+        }
+    }
+
+    A[0][0] = row;
+    A[0][1] = col;
+    A[0][2] = count;
+
+    int k = 1;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(arr[i][j] != 0)
+            {
+                A[k][0] = i;
+                A[k][1] = j;
+                A[k][2] = arr[i][j];
+
+                k++;
+            }
+        }
+    }
+
+    B[0][0] = col;
+    B[0][1] = row;
+    B[0][2] = count;
+
+    int total[20] = {0};
+    int index[20];
+
+    for(int i = 1; i <= count; i++)
+    {
+        total[A[i][1]]++;
+    }
+
+    index[0] = 1;
+
+    for(int i = 1; i < col; i++)
+    {
+        index[i] = index[i - 1] + total[i - 1];
+    }
+
+    for(int i = 1; i <= count; i++)
+    {
+        int colNo = A[i][1];
+
+        B[index[colNo]][0] = A[i][1];
+        B[index[colNo]][1] = A[i][0];
+        B[index[colNo]][2] = A[i][2];
+
+        index[colNo]++;
+    }
+
+    cout << "\nFast Transpose:\n";
+    cout << "Row\tColumn\tValue\n";
+
+    for(int i = 0; i <= count; i++)
+    {
+        cout << B[i][0] << "\t"
+             << B[i][1] << "\t"
+             << B[i][2] << "\n";
+    }
+}
+
+
+
+
+void Sparse::Multiplication(Sparse s2)
+{
+    if(col != s2.row)
+    {
+        cout << "\nMultiplication is not possible.";
+        cout << "\nColumns of first matrix must be equal to rows of second matrix.\n";
+        return;
+    }
+
+    int result[20][20] = {0};
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < s2.col; j++)
+        {
+            for(int k = 0; k < col; k++)
+            {
+                result[i][j] =
+                    result[i][j] + arr[i][k] * s2.arr[k][j];
+            }
+        }
+    }
+
+    int count = 0;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < s2.col; j++)
+        {
+            if(result[i][j] != 0)
+            {
+                count++;
+            }
+        }
+    }
+
+    int C[100][3];
+
+    C[0][0] = row;
+    C[0][1] = s2.col;
+    C[0][2] = count;
+
+    int k = 1;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < s2.col; j++)
+        {
+            if(result[i][j] != 0)
+            {
+                C[k][0] = i;
+                C[k][1] = j;
+                C[k][2] = result[i][j];
+
+                k++;
+            }
+        }
+    }
+
+    cout << "\nMultiplication of Sparse Matrices:\n";
+    cout << "Row\tColumn\tValue\n";
+
+    for(int i = 0; i <= count; i++)
+    {
+        cout << C[i][0] << "\t"
+             << C[i][1] << "\t"
+             << C[i][2] << "\n";
+    }
+}
+
+
+
+
+int main()
+{
+    Sparse s1, s2;
+
+    int c;
+
+    do
+    {
+        cout << "\n\n MENU \n";
+        cout << "1. Accept Two Sparse Matrices\n";
+        cout << "2. Display Matrices\n";
+        cout << "3. Addition of Sparse Matrices\n";
+        cout << "4. Convert into Triplet Form\n";
+        cout << "5. Simple Transpose\n";
+        cout << "6. Fast Transpose\n";
+        cout << "7. Multiplication of Sparse Matrices\n";
+        cout << "8. Exit\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> c;
+
+        switch(c)
+        {
+            case 1:
+
+                cout << "\nFirst Matrix\n";
+                s1.Accept();
+
+                cout << "\nSecond Matrix\n";
+                s2.Accept();
+
+                break;
+
+
+            case 2:
+
+                cout << "\nFirst Matrix";
+                s1.Display();
+
+                cout << "\nSecond Matrix";
+                s2.Display();
+
+                break;
+
+
+            case 3:
+
+                s1.Addition(s2);
+
+                break;
+
+
+            case 4:
+
+                cout << "\nFirst Matrix Triplet";
+                s1.Triplet();
+
+                cout << "\nSecond Matrix Triplet";
+                s2.Triplet();
+
+                break;
+
+
+            case 5:
+
+                cout << "\nFirst Matrix Simple Transpose";
+                s1.SimpleTranspose();
+
+                cout << "\nSecond Matrix Simple Transpose";
+                s2.SimpleTranspose();
+
+                break;
+
+
+            case 6:
+
+                cout << "\nFirst Matrix Fast Transpose";
+                s1.FastTranspose();
+
+                cout << "\nSecond Matrix Fast Transpose";
+                s2.FastTranspose();
+
+                break;
+
+
+            case 7:
+
+                s1.Multiplication(s2);
+
+                break;
+
+
+            case 8:
+
+                cout << "\nThank You!";
+
+                break;
+
+
+            default:
+
+                cout << "\nInvalid Choice.";
+        }
+
+    } while(c != 8);
+
+    return 0;
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+2. SPARSE MATRIX OPERATIONS
+1. Start.
+2. Accept two matrices from the user.
+3. Display both matrices.
+4. Count the non-zero elements and convert the matrices into triplet form.
+5. For addition, check whether both matrices have the same size, then add values at matching positions.
+6. For simple transpose, interchange rows and columns in the triplet form.
+7. For fast transpose, count elements in each column and place them directly in the transposed positions.
+8. For multiplication, check whether columns of the first matrix equal rows of the second matrix, then multiply and add corresponding elements.
+9. Display the result of the selected operation.
+10. Repeat the menu until Exit is selected.
+11. Stop.
+
+
+==============================================================================
+PRACTICAL 3
+3rd as singly LL.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+
+using namespace std;
+
+class Node
+
+{
+
+public:
+
+    string item;
+
+    float price;
+
+    int quantity;
+
+    Node* next;
+
+};
+
+class MallBilling
+
+{
+
+private:
+
+    Node* head;
+
+public:
+
+    MallBilling();
+
+    void create();
+
+    void display();
+
+    void search();
+
+    void insertBeginning();
+
+    void insertEnd();
+
+    void insertMiddle();
+
+    void deleteBeginning();
+
+    void deleteEnd();
+
+    void deleteByName();
+
+    void sortByPrice();
+
+};
+
+MallBilling::MallBilling()
+
+{
+
+    head = NULL;
+
+}
+
+void MallBilling::create()
+
+{
+
+    int n;
+
+    cout << "Enter number of items: ";
+
+    cin >> n;
+
+    if (n <= 0)
+
+    {
+
+        cout << endl << "Invalid number of items." << endl;
+
+        return;
+
+    }
+
+    head = NULL;
+
+    for (int i = 0; i < n; i++)
+
+    {
+
+        Node* newNode = new Node;
+
+        cout << endl << "Enter item name: ";
+
+        cin >> newNode->item;
+
+        cout << "Enter price: ";
+
+        cin >> newNode->price;
+
+        cout << "Enter quantity: ";
+
+        cin >> newNode->quantity;
+
+        newNode->next = NULL;
+
+        if (head == NULL)
+
+        {
+
+            head = newNode;
+
+        }
+
+        else
+
+        {
+
+            Node* temp = head;
+
+            while (temp->next != NULL)
+
+            {
+
+                temp = temp->next;
+
+            }
+
+            temp->next = newNode;
+
+        }
+
+    }
+
+    cout << endl << "Linked list created successfully." << endl;
+
+}
+
+void MallBilling::display()
+
+{
+
+    if (head == NULL)
+
+    {
+
+        cout << endl << "Linked list is empty." << endl;
+
+        return;
+
+    }
+
+    Node* temp = head;
+
+    cout << endl << "MALL BILL " << endl;
+
+    while (temp != NULL)
+
+    {
+
+        cout << "Item: " << temp->item << endl;
+
+        cout << "Price: " << temp->price << endl;
+
+        cout << "Quantity: " << temp->quantity << endl;
+
+        cout << "--------------------" << endl;
+
+        temp = temp->next;
+
+    }
+
+}
+
+void MallBilling::search()
+
+{
+
+    string itemName;
+
+    int found = 0;
+
+    cout << "Enter item name to search: ";
+
+    cin >> itemName;
+
+    Node* temp = head;
+
+    while (temp != NULL)
+
+    {
+
+        if (temp->item == itemName)
+
+        {
+
+            cout << endl << "Item found" << endl;
+
+            cout << "Item: " << temp->item << endl;
+
+            cout << "Price: " << temp->price << endl;
+
+            cout << "Quantity: " << temp->quantity << endl;
+
+            found = 1;
+
+            break;
+
+        }
+
+        temp = temp->next;
+
+    }
+
+    if (found == 0)
+
+    {
+
+        cout << endl << "Item not found." << endl;
+
+    }
+
+}
+
+void MallBilling::insertBeginning()
+
+{
+
+    Node* newNode = new Node;
+
+    cout << "Enter item name: ";
+
+    cin >> newNode->item;
+
+    cout << "Enter price: ";
+
+    cin >> newNode->price;
+
+    cout << "Enter quantity: ";
+
+    cin >> newNode->quantity;
+
+    newNode->next = head;
+
+    head = newNode;
+
+    cout << endl << "Item inserted at beginning." << endl;
+
+}
+
+void MallBilling::insertEnd()
+
+{
+
+    Node* newNode = new Node;
+
+    cout << "Enter item name: ";
+
+    cin >> newNode->item;
+
+    cout << "Enter price: ";
+
+    cin >> newNode->price;
+
+    cout << "Enter quantity: ";
+
+    cin >> newNode->quantity;
+
+    newNode->next = NULL;
+
+    if (head == NULL)
+
+    {
+
+        head = newNode;
+
+        cout << endl << "Item inserted at end." << endl;
+
+        return;
+
+    }
+
+    Node* temp = head;
+
+    while (temp->next != NULL)
+
+    {
+
+        temp = temp->next;
+
+    }
+
+    temp->next = newNode;
+
+    cout << endl << "Item inserted at end." << endl;
+
+}
+
+void MallBilling::insertMiddle()
+
+{
+
+    int position;
+
+    cout << "Enter position after which to insert: ";
+
+    cin >> position;
+
+    Node* temp = head;
+
+    for (int i = 1; i < position && temp != NULL; i++)
+
+    {
+
+        temp = temp->next;
+
+    }
+
+    if (temp == NULL)
+
+    {
+
+        cout << endl << "Invalid position." << endl;
+
+        return;
+
+    }
+
+    Node* newNode = new Node;
+
+    cout << "Enter item name: ";
+
+    cin >> newNode->item;
+
+    cout << "Enter price: ";
+
+    cin >> newNode->price;
+
+    cout << "Enter quantity: ";
+
+    cin >> newNode->quantity;
+
+    newNode->next = temp->next;
+
+    temp->next = newNode;
+
+    cout << endl << "Item inserted in middle." << endl;
+
+}
+
+void MallBilling::deleteBeginning()
+
+{
+
+    if (head == NULL)
+
+    {
+
+        cout << endl << "Linked list is empty." << endl;
+
+        return;
+
+    }
+
+    Node* temp = head;
+
+    head = head->next;
+
+    delete temp;
+
+    cout << endl << "First item deleted successfully." << endl;
+
+}
+
+void MallBilling::deleteEnd()
+
+{
+
+    if (head == NULL)
+
+    {
+
+        cout << endl << "Linked list is empty." << endl;
+
+        return;
+
+    }
+
+    if (head->next == NULL)
+
+    {
+
+        delete head;
+
+        head = NULL;
+
+        cout << endl << "Last item deleted successfully." << endl;
+
+        return;
+
+    }
+
+    Node* temp = head;
+
+    while (temp->next->next != NULL)
+
+    {
+
+        temp = temp->next;
+
+    }
+
+    delete temp->next;
+
+    temp->next = NULL;
+
+    cout << endl << "Last item deleted successfully." << endl;
+
+}
+
+void MallBilling::deleteByName()
+
+{
+
+    string itemName;
+
+    cout << "Enter item name to delete: ";
+
+    cin >> itemName;
+
+    Node* temp = head;
+
+    Node* prev = NULL;
+
+    while (temp != NULL)
+
+    {
+
+        if (temp->item == itemName)
+
+        {
+
+            if (prev == NULL)  //Deleting the first node
+
+            {
+
+                head = temp->next;
+
+            }
+
+            else               //Deleting a middle/end node
+
+            {
+
+                prev->next = temp->next;
+
+            }
+
+            delete temp;
+
+            cout << endl << "Item deleted successfully." << endl;
+
+            return;
+
+        }
+
+        prev = temp;
+
+        temp = temp->next;
+
+    }
+
+    cout << endl << "Item not found." << endl;
+
+}
+
+void MallBilling::sortByPrice()
+
+{
+
+    if (head == NULL || head->next == NULL)
+
+    {
+
+        cout << endl << "Not enough items to sort." << endl;
+
+        return;
+
+    }
+
+    Node* i;
+
+    Node* j;
+
+    for (i = head; i->next != NULL; i = i->next)
+
+    {
+
+        for (j = head; j->next != NULL; j = j->next)
+
+        {
+
+            if (j->price > j->next->price)
+
+            {
+
+                string tempItem = j->item;
+
+                j->item = j->next->item;
+
+                j->next->item = tempItem;
+
+                float tempPrice = j->price;
+
+                j->price = j->next->price;
+
+                j->next->price = tempPrice;
+
+                int tempQuantity = j->quantity;
+
+                j->quantity = j->next->quantity;
+
+                j->next->quantity = tempQuantity;
+
+            }
+
+        }
+
+    }
+
+    cout << endl << "Items sorted by price successfully." << endl;
+
+}
+
+int main()
+
+{
+
+    MallBilling obj;
+
+    int choice;
+
+    do
+
+    {
+
+        cout << endl << "MALL BILLING SYSTEM" << endl;
+
+        cout << "1. Create Linked List" << endl;
+
+        cout << "2. Display Linked List" << endl;
+
+        cout << "3. Search Item" << endl;
+
+        cout << "4. Insert at Beginning" << endl;
+
+        cout << "5. Insert at End" << endl;
+
+        cout << "6. Insert in Middle" << endl;
+
+        cout << "7. Delete at Beginning" << endl;
+
+        cout << "8. Delete at End" << endl;
+
+        cout << "9. Delete Item by Name" << endl;
+
+        cout << "10. Sort by Price" << endl;
+
+        cout << "11. Exit" << endl;
+
+        cout << "Enter your choice: ";
+
+        cin >> choice;
+
+        switch (choice)
+
+        {
+
+        case 1:
+
+            obj.create();
+
+            break;
+
+        case 2:
+
+            obj.display();
+
+            break;
+
+        case 3:
+
+            obj.search();
+
+            break;
+
+        case 4:
+
+            obj.insertBeginning();
+
+            break;
+
+        case 5:
+
+            obj.insertEnd();
+
+            break;
+
+        case 6:
+
+            obj.insertMiddle();
+
+            break;
+
+        case 7:
+
+            obj.deleteBeginning();
+
+            break;
+
+        case 8:
+
+            obj.deleteEnd();
+
+            break;
+
+        case 9:
+
+            obj.deleteByName();
+
+            break;
+
+        case 10:
+
+            obj.sortByPrice();
+
+            break;
+
+        case 11:
+
+            cout << "Exited" << endl;
+
+            break;
+
+        default:
+
+            cout << "Invalid choice." << endl;
+
+        }
+
+    } while (choice != 11);
+
+    return 0;
+
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+3. MALL BILLING USING SINGLY LINKED LIST
+1. Start.
+2. Create a node containing item name, price, quantity and link to the next node.
+3. Create the linked list by accepting item details.
+4. Display all items by traversing the list.
+5. Search an item by its name.
+6. Insert a new item at the beginning, end or given middle position.
+7. Delete an item from the beginning, end or by its name.
+8. Sort the items in ascending order of price by swapping their data.
+9. Repeat the menu until Exit is selected.
+10. Stop.
+
+
+==============================================================================
+PRACTICAL 4
+4th as Doubly.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+using namespace std;
+
+class Node
+{
+public:
+    string name;
+    int marks;
+    Node* prev;
+    Node* next;
+};
+
+class PlacementSystem
+{
+private:
+    Node* head1;
+    Node* head2;
+
+public:
+    PlacementSystem();
+
+    void create1();
+    void create2();
+
+    void display1();
+    void display2();
+
+    void sortByMarks1();
+    void sortByMarks2();
+
+    void mergeLists();
+};
+
+PlacementSystem::PlacementSystem()
+{
+    head1 = NULL;
+    head2 = NULL;
+}
+
+
+void PlacementSystem::create1()
+{
+    int n;
+
+    cout << "Enter number of students for List 1: ";
+    cin >> n;
+
+    if (n <= 0)
+    {
+        cout << "Invalid number of students." << endl;
+        return;
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        Node* newNode = new Node;
+
+        cout << endl;
+        cout << "Enter student name: ";
+        cin >> newNode->name;
+
+        cout << "Enter technical skill examination marks: ";
+        cin >> newNode->marks;
+
+        newNode->prev = NULL;
+        newNode->next = NULL;
+
+        if (head1 == NULL)
+        {
+            head1 = newNode;
+        }
+        else
+        {
+            Node* temp = head1;
+
+            while (temp->next != NULL)
+            {
+                temp = temp->next;
+            }
+
+            temp->next = newNode;
+            newNode->prev = temp;
+        }
+    }
+
+    cout << endl << "List 1 created successfully." << endl;
+}
+
+
+void PlacementSystem::create2()
+{
+    int n;
+
+    cout << "Enter number of students for List 2: ";
+    cin >> n;
+
+    if (n <= 0)
+    {
+        cout << "Invalid number of students." << endl;
+        return;
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        Node* newNode = new Node;
+
+        cout << endl;
+        cout << "Enter student name: ";
+        cin >> newNode->name;
+
+        cout << "Enter technical skill examination marks: ";
+        cin >> newNode->marks;
+
+        newNode->prev = NULL;
+        newNode->next = NULL;
+
+        if (head2 == NULL)
+        {
+            head2 = newNode;
+        }
+        else
+        {
+            Node* temp = head2;
+
+            while (temp->next != NULL)
+            {
+                temp = temp->next;
+            }
+
+            temp->next = newNode;
+            newNode->prev = temp;
+        }
+    }
+
+    cout << endl << "List 2 created successfully." << endl;
+}
+
+
+void PlacementSystem::display1()
+{
+    if (head1 == NULL)
+    {
+        cout << endl << "List 1 is empty." << endl;
+        return;
+    }
+
+    Node* temp = head1;
+
+    cout << endl;
+    cout << "STUDENT MARKS - LIST 1" << endl;
+    cout << "------------------------" << endl;
+
+    while (temp != NULL)
+    {
+        cout << "Name  : " << temp->name << endl;
+        cout << "Marks : " << temp->marks << endl;
+        cout << "------------------------" << endl;
+
+        temp = temp->next;
+    }
+}
+
+
+void PlacementSystem::display2()
+{
+    if (head2 == NULL)
+    {
+        cout << endl << "List 2 is empty." << endl;
+        return;
+    }
+
+    Node* temp = head2;
+
+    cout << endl;
+    cout << "STUDENT MARKS - LIST 2" << endl;
+    cout << "------------------------" << endl;
+
+    while (temp != NULL)
+    {
+        cout << "Name  : " << temp->name << endl;
+        cout << "Marks : " << temp->marks << endl;
+        cout << "------------------------" << endl;
+
+        temp = temp->next;
+    }
+}
+
+
+void PlacementSystem::sortByMarks1()
+{
+    if (head1 == NULL || head1->next == NULL)
+    {
+        cout << endl << "Not enough students to sort in List 1." << endl;
+        return;
+    }
+
+    Node* i;
+    Node* j;
+
+    for (i = head1; i->next != NULL; i = i->next)
+    {
+        for (j = head1; j->next != NULL; j = j->next)
+        {
+            if (j->marks > j->next->marks)
+            {
+                
+                string tempName = j->name;
+                j->name = j->next->name;
+                j->next->name = tempName;
+
+                
+                int tempMarks = j->marks;
+                j->marks = j->next->marks;
+                j->next->marks = tempMarks;
+            }
+        }
+    }
+
+    cout << endl << "List 1 sorted by marks successfully." << endl;
+}
+
+
+void PlacementSystem::sortByMarks2()
+{
+    if (head2 == NULL || head2->next == NULL)
+    {
+        cout << endl << "Not enough students to sort in List 2." << endl;
+        return;
+    }
+
+    Node* i;
+    Node* j;
+
+    for (i = head2; i->next != NULL; i = i->next)
+    {
+        for (j = head2; j->next != NULL; j = j->next)
+        {
+            if (j->marks > j->next->marks)
+            {
+                
+                string tempName = j->name;
+                j->name = j->next->name;
+                j->next->name = tempName;
+
+                
+                int tempMarks = j->marks;
+                j->marks = j->next->marks;
+                j->next->marks = tempMarks;
+            }
+        }
+    }
+
+    cout << endl << "List 2 sorted by marks successfully." << endl;
+}
+
+
+void PlacementSystem::mergeLists()
+{
+    if (head1 == NULL && head2 == NULL)
+    {
+        cout << endl << "Both lists are empty." << endl;
+        return;
+    }
+
+    if (head1 == NULL)
+    {
+        head1 = head2;
+        head2 = NULL;
+
+        cout << endl << "Lists merged successfully." << endl;
+        return;
+    }
+
+    if (head2 == NULL)
+    {
+        cout << endl << "List 2 is empty. List 1 remains unchanged." << endl;
+        return;
+    }
+
+    
+    sortByMarks1();
+    sortByMarks2();
+
+    Node* p = head1;
+    Node* q = head2;
+
+    Node* mergedHead = NULL;
+    Node* mergedTail = NULL;
+
+   
+    while (p != NULL && q != NULL)
+    {
+        Node* selected;
+
+        if (p->marks <= q->marks)
+        {
+            selected = p;
+            p = p->next;
+        }
+        else
+        {
+            selected = q;
+            q = q->next;
+        }
+
+        selected->prev = mergedTail;
+
+        if (mergedHead == NULL)
+        {
+            mergedHead = selected;
+        }
+        else
+        {
+            mergedTail->next = selected;
+        }
+
+        mergedTail = selected;
+    }
+
+    
+    while (p != NULL)
+    {
+        Node* selected = p;
+        p = p->next;
+
+        selected->prev = mergedTail;
+        mergedTail->next = selected;
+        mergedTail = selected;
+    }
+
+
+    while (q != NULL)
+    {
+        Node* selected = q;
+        q = q->next;
+
+        selected->prev = mergedTail;
+        mergedTail->next = selected;
+        mergedTail = selected;
+    }
+
+    
+    mergedTail->next = NULL;
+
+    
+    head1 = mergedHead;
+
+    
+    head2 = NULL;
+
+    cout << endl << "Two sorted lists merged successfully." << endl;
+}
+
+
+int main()
+{
+    PlacementSystem obj;
+    int choice;
+
+    do
+    {
+        cout << endl;
+        cout << "====================================" << endl;
+        cout << "      STUDENT PLACEMENT SYSTEM      " << endl;
+        cout << "====================================" << endl;
+
+        cout << "1. Create Student List 1" << endl;
+        cout << "2. Create Student List 2" << endl;
+        cout << "3. Display Student List 1" << endl;
+        cout << "4. Display Student List 2" << endl;
+        cout << "5. Sort List 1 by Marks" << endl;
+        cout << "6. Sort List 2 by Marks" << endl;
+        cout << "7. Merge Two Sorted Lists" << endl;
+        cout << "8. Exit" << endl;
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            obj.create1();
+            break;
+
+        case 2:
+            obj.create2();
+            break;
+
+        case 3:
+            obj.display1();
+            break;
+
+        case 4:
+            obj.display2();
+            break;
+
+        case 5:
+            obj.sortByMarks1();
+            break;
+
+        case 6:
+            obj.sortByMarks2();
+            break;
+
+        case 7:
+            obj.mergeLists();
+            break;
+
+        case 8:
+            cout << "Program exited successfully." << endl;
+            break;
+
+        default:
+            cout << "Invalid choice." << endl;
+        }
+
+    } while (choice != 8);
+
+    return 0;
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+4. STUDENT PLACEMENT SYSTEM USING DOUBLY LINKED LIST
+1. Start.
+2. Create two doubly linked lists containing student names and marks.
+3. Display both lists.
+4. Sort each list in ascending order of marks.
+5. To merge, compare the marks of both sorted lists.
+6. Add the smaller-mark node to the merged list and move to the next node.
+7. Add all remaining nodes to the merged list.
+8. Set the merged list as List 1 and make List 2 empty.
+9. Repeat the menu until Exit is selected.
+10. Stop.
+
+
+==============================================================================
+PRACTICAL 5
+5th as Circular LL.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+
+using namespace std;
+
+class Node
+
+{
+
+private:
+
+    int data;
+
+    Node *next;
+
+public:
+
+    Node *insert(Node *head, int newdata);
+
+    Node *del(Node *head);
+
+    void display(Node *head);
+
+};
+
+
+// INSERT
+
+Node *Node::insert(Node *head, int newdata)
+
+{
+
+    Node *newnode = new Node();
+
+    newnode->data = newdata;
+
+    if (head == NULL)
+
+    {
+
+        newnode->next = newnode;
+
+        head = newnode;
+
+    }
+
+    else
+
+    {
+
+        Node *ptr = head;
+
+        while (ptr->next != head)
+
+        {
+
+            ptr = ptr->next;
+
+        }
+
+        newnode->next = head;
+
+        ptr->next = newnode;
+
+    }
+
+    cout << "Order Placed: " << newdata << endl;
+
+    return head;
+
+}
+
+
+// SERVE
+
+Node *Node::del(Node *head)
+
+{
+
+    if (head == NULL)
+
+    {
+
+        cout << "No orders!" << endl;
+
+        return head;
+
+    }
+
+    Node *ptr = head;
+
+    if (ptr->next == head)
+
+    {
+
+        cout << "Order Served: " << head->data << endl;
+
+        delete head;
+
+        head = NULL;
+
+    }
+
+    else
+
+    {
+
+        while (ptr->next != head)
+
+        {
+
+            ptr = ptr->next;
+
+        }
+
+        cout << "Order Served: " << head->data << endl;
+
+        Node *temp = head;
+
+        head = head->next;
+
+        ptr->next = head;
+
+        delete temp;
+
+    }
+
+    return head;
+
+}
+
+
+// DISPLAY
+
+void Node::display(Node *head)
+
+{
+
+    if (head == NULL)
+
+    {
+
+        cout << "No orders!" << endl;
+
+        return;
+
+    }
+
+    Node *ptr = head;
+
+    do
+
+    {
+
+        cout << ptr->data << " ";
+
+        ptr = ptr->next;
+
+    } while (ptr != head);
+
+    cout << endl;
+
+}
+
+
+int main()
+
+{
+
+    Node *head = NULL;
+
+    Node *cll = new Node();
+
+    // Place orders automatically
+
+    head = cll->insert(head, 101);
+
+    head = cll->insert(head, 102);
+
+    head = cll->insert(head, 103);
+
+    head = cll->insert(head, 104);
+
+    // Display
+
+    cout << "\nOrders waiting: ";
+
+    cll->display(head);
+
+    // Serve first order
+
+    head = cll->del(head);
+
+    cout << "\nOrders waiting: ";
+
+    cll->display(head);
+
+    // Serve second order
+
+    head = cll->del(head);
+
+    cout << "\nOrders waiting: ";
+
+    cll->display(head);
+
+    // Serve third order
+
+    head = cll->del(head);
+
+    cout << "\nOrders waiting: ";
+
+    cll->display(head);
+
+    return 0;
+
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+5. CIRCULAR LINKED LIST FOR ORDER MANAGEMENT
+1. Start.
+2. Create an empty circular linked list.
+3. Insert each new order at the end and link the last node back to the first node.
+4. Display all orders by traversing the list until the starting node is reached again.
+5. To serve an order, delete the first node.
+6. If only one node exists, delete it and make the list empty.
+7. Repeat the required insert, display and serve operations.
+8. Stop.
+
+
+==============================================================================
+PRACTICAL 6
+6th as stack.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+#include <string>
+using namespace std;
+
+class StringStack
+{
+    int top;
+    string stack[50];
+
+public:
+    StringStack()
+    {
+        top = -1;
+    }
+
+    void push(string s)
+    {
+        top++;
+        stack[top] = s;
+    }
+
+    string pop()
+    {
+        string temp = stack[top];
+        top--;
+        return temp;
+    }
+
+    bool empty()
+    {
+        return top == -1;
+    }
+
+    string topElement()
+    {
+        return stack[top];
+    }
+};
+
+class IntStack
+{
+    int top;
+    int stack[50];
+
+public:
+    IntStack()
+    {
+        top = -1;
+    }
+
+    void push(int n)
+    {
+        top++;
+        stack[top] = n;
+    }
+
+    int pop()
+    {
+        int temp = stack[top];
+        top--;
+        return temp;
+    }
+};
+
+class Expression
+{
+public:
+
+    bool isOperand(char ch)
+    {
+        if ((ch >= 'a' && ch <= 'z') ||
+            (ch >= 'A' && ch <= 'Z'))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    bool isOperator(char ch)
+    {
+        if (ch == '+' || ch == '-' ||
+            ch == '*' || ch == '/' ||
+            ch == '^')
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    int precedence(char ch)
+    {
+        if (ch == '+' || ch == '-')
+            return 1;
+
+        if (ch == '*' || ch == '/')
+            return 2;
+
+        if (ch == '^')
+            return 3;
+
+        return -1;
+    }
+
+    // 1. Prefix to Infix
+    string prefixToInfix(string prefix)
+    {
+        StringStack s;
+
+        for (int i = prefix.length() - 1; i >= 0; i--)
+        {
+            char ch = prefix[i];
+
+            if (isOperand(ch))
+            {
+                string operand(1, ch);
+                s.push(operand);
+            }
+            else if (isOperator(ch))
+            {
+                string s1 = s.pop();
+                string s2 = s.pop();
+
+                string result = "(" + s1 + ch + s2 + ")";
+
+                s.push(result);
+            }
+        }
+
+        return s.pop();
+    }
+
+    // 2. Infix to Postfix
+    string infixToPostfix(string infix)
+    {
+        StringStack s;
+        string result = "";
+
+        for (int i = 0; i < infix.length(); i++)
+        {
+            char ch = infix[i];
+
+            if (ch == ' ')
+                continue;
+
+            if (isOperand(ch))
+            {
+                result = result + ch;
+            }
+
+            else if (ch == '(')
+            {
+                string temp(1, ch);
+                s.push(temp);
+            }
+
+            else if (ch == ')')
+            {
+                while (!s.empty() && s.topElement() != "(")
+                {
+                    result = result + s.pop();
+                }
+
+                s.pop();
+            }
+
+            else if (isOperator(ch))
+            {
+                while (!s.empty() &&
+                       s.topElement() != "(" &&
+                       precedence(ch) <= precedence(s.topElement()[0]))
+                {
+                    result = result + s.pop();
+                }
+
+                string temp(1, ch);
+                s.push(temp);
+            }
+        }
+
+        while (!s.empty())
+        {
+            result = result + s.pop();
+        }
+
+        return result;
+    }
+
+    // 3. Postfix Evaluation
+    int postfixEvaluation(string postfix)
+    {
+        IntStack s;
+
+        int values[26];
+
+        // Take values of operands
+        for (int i = 0; i < postfix.length(); i++)
+        {
+            char ch = postfix[i];
+
+            if (isOperand(ch))
+            {
+                int index;
+
+                if (ch >= 'a' && ch <= 'z')
+                    index = ch - 'a';
+                else
+                    index = ch - 'A';
+
+                cout << "Enter value of " << ch << ": ";
+                cin >> values[index];
+            }
+        }
+
+        // Evaluate postfix
+        for (int i = 0; i < postfix.length(); i++)
+        {
+            char ch = postfix[i];
+
+            if (isOperand(ch))
+            {
+                int index;
+
+                if (ch >= 'a' && ch <= 'z')
+                    index = ch - 'a';
+                else
+                    index = ch - 'A';
+
+                s.push(values[index]);
+            }
+
+            else if (isOperator(ch))
+            {
+                int s2 = s.pop();
+                int s1 = s.pop();
+
+                int result = 0;
+
+                switch (ch)
+                {
+                    case '+':
+                        result = s1 + s2;
+                        break;
+
+                    case '-':
+                        result = s1 - s2;
+                        break;
+
+                    case '*':
+                        result = s1 * s2;
+                        break;
+
+                    case '/':
+                        result = s1 / s2;
+                        break;
+
+                    case '^':
+                        result = 1;
+
+                        for (int j = 0; j < s2; j++)
+                        {
+                            result = result * s1;
+                        }
+
+                        break;
+                }
+
+                s.push(result);
+            }
+        }
+
+        return s.pop();
+    }
+
+    // Complete Conversion
+    void completeConversion()
+    {
+        string prefix;
+        string infix;
+        string postfix;
+
+        cout << "\nEnter prefix expression: ";
+        cin >> prefix;
+
+        infix = prefixToInfix(prefix);
+
+        cout << "\nPrefix Expression : " << prefix;
+        cout << "\nInfix Expression : " << infix;
+
+        postfix = infixToPostfix(infix);
+
+        cout << "\nPostfix Expression : " << postfix;
+
+        cout << "\n\nEnter values for evaluation:\n";
+
+        int result = postfixEvaluation(postfix);
+
+
+
+
+        cout << "\nResult : " << result << endl;
+    }
+};
+
+int main()
+{
+    Expression e;
+
+    int choice;
+
+    do
+    {
+        cout << "\n\n========== EXPRESSION CONVERSION ==========";
+        cout << "\n1. Prefix to Infix";
+        cout << "\n2. Infix to Postfix";
+        cout << "\n3. Postfix Evaluation";
+        cout << "\n4. Complete Conversion";
+        cout << "\n5. Exit";
+
+        cout << "\n\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+            {
+                string prefix;
+
+                cout << "\nEnter prefix expression: ";
+                cin >> prefix;
+
+                cout << "Infix Expression: "
+                     << e.prefixToInfix(prefix) << endl;
+
+                break;
+            }
+
+            case 2:
+            {
+                string infix;
+
+                cout << "\nEnter infix expression: ";
+                cin >> infix;
+
+                cout << "Postfix Expression: "
+                     << e.infixToPostfix(infix) << endl;
+
+                break;
+            }
+
+            case 3:
+            {
+                string postfix;
+
+                cout << "\nEnter postfix expression: ";
+                cin >> postfix;
+
+                cout << "\nResult: "
+                     << e.postfixEvaluation(postfix) << endl;
+
+                break;
+            }
+
+            case 4:
+            {
+                e.completeConversion();
+                break;
+            }
+
+            case 5:
+            {
+                cout << "\nProgram Ended." << endl;
+                break;
+            }
+
+            default:
+            {
+                cout << "\nInvalid choice!" << endl;
+            }
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+6. STACK OPERATIONS FOR EXPRESSION CONVERSION AND EVALUATION
+1. Start.
+2. Create stacks for storing strings and integer values.
+3. For prefix-to-infix conversion, scan the expression from right to left.
+4. Push operands onto the stack. For an operator, pop two operands, combine them with the operator and push the result.
+5. For infix-to-postfix conversion, scan from left to right.
+6. Add operands directly to the output and use a stack for operators and brackets according to precedence.
+7. For postfix evaluation, scan from left to right.
+8. Push operand values onto the stack. For an operator, pop two values, perform the operation and push the result.
+9. Display the converted expression or final result.
+10. Repeat the menu until Exit is selected.
+11. Stop.
+
+
+==============================================================================
+PRACTICAL 7
+7th as recursion.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+
+using namespace std;
+
+class Sudoku
+
+{
+
+    int board[2][2];
+
+    bool isSafe(int row, int col, int num)
+
+    {
+
+        for (int i = 0; i < 2; i++)
+
+        {
+
+            if (board[row][i] == num ||
+
+                board[i][col] == num)
+
+                return false;
+
+        }
+
+        return true;
+
+    }
+
+    bool solve()
+
+    {
+
+        for (int i = 0; i < 2; i++)
+
+        {
+
+            for (int j = 0; j < 2; j++)
+
+            {
+
+                if (board[i][j] == 0)
+
+                {
+
+                    for (int num = 1; num <= 2; num++)
+
+                    {
+
+                        if (isSafe(i, j, num))
+
+                        {
+
+                            board[i][j] = num;
+
+                            if (solve())
+
+                                return true;
+
+                            board[i][j] = 0;
+
+                        }
+
+                    }
+
+                    return false;
+
+                }
+
+            }
+
+        }
+
+        return true;
+
+    }
+
+public:
+
+    void input()
+
+    {
+
+        for (int i = 0; i < 2; i++)
+
+            for (int j = 0; j < 2; j++)
+
+                cin >> board[i][j];
+
+    }
+
+    void display()
+
+    {
+
+        for (int i = 0; i < 2; i++)
+
+        {
+
+            for (int j = 0; j < 2; j++)
+
+                cout << board[i][j] << " ";
+
+            cout << endl;
+
+        }
+
+    }
+
+    void solveSudoku()
+
+    {
+
+        if (solve())
+
+            cout << "Sudoku solved successfully!\n";
+
+        else
+
+            cout << "No solution exists.\n";
+
+    }
+
+};
+
+int main()
+
+{
+
+    Sudoku s;
+
+    cout << "Enter 2x2 Sudoku (use 0 for empty cells):\n";
+
+    s.input();
+
+    cout << "\nOriginal Sudoku:\n";
+
+    s.display();
+
+    s.solveSudoku();
+
+    cout << "\nSolved Sudoku:\n";
+
+    s.display();
+
+    return 0;
+
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+7. 2x2 SUDOKU SOLVER USING BACKTRACKING
+1. Start.
+2. Accept the 2x2 Sudoku board, using 0 for empty cells.
+3. Display the original board.
+4. Find an empty cell.
+5. Try the numbers 1 and 2 one by one.
+6. Check that the number is not already present in the same row or column.
+7. If valid, place the number and solve the remaining cells recursively.
+8. If it does not lead to a solution, remove the number and try the next number.
+9. If all cells are filled, display the solved board; otherwise display that no solution exists.
+10. Stop.
+
+
+==============================================================================
+PRACTICAL 8
+8th as circular queue.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+#define MAX_PROCESSES 5
+#define MAX_GANTT 10000
+
+class CircularQueue {
+private:
+    int front, rear, count;
+    int arr[MAX_PROCESSES];
+
+public:
+    CircularQueue() {
+        front = rear = -1;
+        count = 0;
+    }
+
+    bool isEmpty() {
+        return count == 0;
+    }
+
+    bool isFull() {
+        return count == MAX_PROCESSES;
+    }
+
+    bool enqueue(int value) {
+        if (isFull())
+            return false;
+
+        if (isEmpty())
+            front = 0;
+
+        rear = (rear + 1) % MAX_PROCESSES;
+        arr[rear] = value;
+        count++;
+
+        return true;
+    }
+
+    int dequeue() {
+        if (isEmpty())
+            return -1;
+
+        int value = arr[front];
+        count--;
+
+        if (count == 0) {
+            front = rear = -1;
+        } else {
+            front = (front + 1) % MAX_PROCESSES;
+        }
+
+        return value;
+    }
+};
+
+class RoundRobin {
+private:
+    int processes[MAX_PROCESSES];
+    int arrivalTime[MAX_PROCESSES];
+    int burstTime[MAX_PROCESSES];
+    int n;
+
+public:
+    RoundRobin() {
+        n = 0;
+    }
+
+    void inputData() {
+        cout << "\nEnter number of processes (1-5): ";
+        cin >> n;
+
+        if (n < 1 || n > MAX_PROCESSES) {
+            cout << "Invalid number of processes.\n";
+            n = 0;
+            return;
+        }
+
+        for (int i = 0; i < n; i++) {
+            cout << "\nEnter process ID for P" << i + 1 << ": ";
+            cin >> processes[i];
+
+            cout << "Enter arrival time: ";
+            cin >> arrivalTime[i];
+
+            cout << "Enter burst time: ";
+            cin >> burstTime[i];
+
+            if (arrivalTime[i] < 0 || burstTime[i] <= 0) {
+                cout << "Invalid arrival or burst time.\n";
+                n = 0;
+                return;
+            }
+        }
+
+        cout << "\nProcess data saved successfully.\n";
+    }
+
+    void displayData() {
+        if (n == 0) {
+            cout << "\nPlease enter valid process data first.\n";
+            return;
+        }
+
+        cout << "\nProcess Data\n";
+        cout << left << setw(15) << "Process"
+             << setw(18) << "Arrival Time"
+             << setw(15) << "Burst Time" << "\n";
+
+        for (int i = 0; i < n; i++) {
+            cout << left << setw(15) << processes[i]
+                 << setw(18) << arrivalTime[i]
+                 << setw(15) << burstTime[i] << "\n";
+        }
+    }
+
+    void performScheduling() {
+        if (n == 0) {
+            cout << "\nPlease enter valid process data first.\n";
+            return;
+        }
+
+        int quantum;
+        cout << "\nEnter time quantum: ";
+        cin >> quantum;
+
+        if (quantum <= 0) {
+            cout << "Time quantum must be positive.\n";
+            return;
+        }
+
+        int remaining[MAX_PROCESSES];
+        int completion[MAX_PROCESSES] = {};
+        int turnaround[MAX_PROCESSES] = {};
+        int waiting[MAX_PROCESSES] = {};
+        bool added[MAX_PROCESSES] = {};
+
+        int gantt[MAX_GANTT];
+        int start[MAX_GANTT];
+        int finish[MAX_GANTT];
+        int segments = 0;
+
+        for (int i = 0; i < n; i++)
+            remaining[i] = burstTime[i];
+
+        CircularQueue readyQueue;
+
+        int currentTime = 0;
+        int completed = 0;
+
+        while (completed < n) {
+            for (int i = 0; i < n; i++) {
+                if (!added[i] && arrivalTime[i] <= currentTime) {
+                    readyQueue.enqueue(i);
+                    added[i] = true;
+                }
+            }
+
+            if (readyQueue.isEmpty()) {
+                int nextArrival = -1;
+
+                for (int i = 0; i < n; i++) {
+                    if (!added[i] &&
+                        (nextArrival == -1 ||
+                         arrivalTime[i] < nextArrival)) {
+                        nextArrival = arrivalTime[i];
+                    }
+                }
+
+                if (nextArrival != -1)
+                    currentTime = nextArrival;
+
+                continue;
+            }
+
+            int i = readyQueue.dequeue();
+
+            int executionTime;
+            if (remaining[i] > quantum)
+                executionTime = quantum;
+            else
+                executionTime = remaining[i];
+
+            if (segments >= MAX_GANTT) {
+                cout << "Gantt chart capacity exceeded.\n";
+                return;
+            }
+
+            start[segments] = currentTime;
+            gantt[segments] = i;
+
+            currentTime += executionTime;
+            finish[segments] = currentTime;
+            segments++;
+
+            remaining[i] -= executionTime;
+
+            for (int j = 0; j < n; j++) {
+                if (!added[j] && arrivalTime[j] <= currentTime) {
+                    readyQueue.enqueue(j);
+                    added[j] = true;
+                }
+            }
+
+            if (remaining[i] == 0) {
+                completion[i] = currentTime;
+                completed++;
+            } else {
+                readyQueue.enqueue(i);
+            }
+        }
+
+        cout << "\nGantt Chart\n\n";
+
+        for (int i = 0; i < segments; i++)
+            cout << "|  P" << processes[gantt[i]] << "  ";
+
+        cout << "|\n";
+
+        cout << start[0];
+        for (int i = 0; i < segments; i++)
+            cout << setw(7) << finish[i];
+        cout << "\n";
+
+        cout << "\nProcess Sequence:\n";
+        for (int i = 0; i < segments; i++) {
+            cout << "P" << processes[gantt[i]];
+
+            if (i != segments - 1)
+                cout << " -> ";
+        }
+        cout << "\n";
+
+        double totalTAT = 0;
+        double totalWT = 0;
+
+        cout << "\nScheduling Results\n\n";
+
+        cout << left
+             << setw(12) << "Process"
+             << setw(12) << "AT"
+             << setw(12) << "BT"
+             << setw(12) << "CT"
+             << setw(12) << "TAT"
+             << setw(12) << "WT" << "\n";
+
+        for (int i = 0; i < n; i++) {
+            turnaround[i] = completion[i] - arrivalTime[i];
+            waiting[i] = turnaround[i] - burstTime[i];
+
+            totalTAT += turnaround[i];
+            totalWT += waiting[i];
+
+            cout << left
+                 << setw(12) << processes[i]
+                 << setw(12) << arrivalTime[i]
+                 << setw(12) << burstTime[i]
+                 << setw(12) << completion[i]
+                 << setw(12) << turnaround[i]
+                 << setw(12) << waiting[i] << "\n";
+        }
+
+        cout << fixed << setprecision(2);
+        cout << "\nAverage Turnaround Time: "
+             << totalTAT / n << "\n";
+
+        cout << "Average Waiting Time: "
+             << totalWT / n << "\n";
+    }
+};
+
+int main() {
+    RoundRobin rr;
+    int choice;
+
+    do {
+        cout << "\n===== ROUND ROBIN SCHEDULING =====\n";
+        cout << "1. Input process data\n";
+        cout << "2. Display process data\n";
+        cout << "3. Perform RR scheduling\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                rr.inputData();
+                break;
+
+            case 2:
+                rr.displayData();
+                break;
+
+            case 3:
+                rr.performScheduling();
+                break;
+
+            case 4:
+                cout << "\nExiting program.\n";
+                break;
+
+            default:
+                cout << "\nInvalid choice. Select 1-4.\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+8. ROUND ROBIN CPU SCHEDULING
+1. Start.
+2. Accept the number of processes, process IDs, arrival times and burst times.
+3. Display the process details.
+4. Accept the time quantum.
+5. Put the arrived processes into the ready circular queue.
+6. Remove the first process and execute it for the time quantum or its remaining burst time, whichever is smaller.
+7. Add newly arrived processes to the queue.
+8. If the process is not completed, insert it again at the rear; otherwise record its completion time.
+9. Repeat until all processes are completed.
+10. Calculate turnaround time and waiting time for each process.
+11. Display the Gantt chart, process sequence, completion time, turnaround time, waiting time and averages.
+12. Repeat the menu until Exit is selected.
+13. Stop.
+
+
+==============================================================================
+PRACTICAL 9
+9th as doubly ended queue.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+
+using namespace std;
+
+int dq[100], front = -1, rear = -1, n;
+
+bool isFull()
+
+{
+
+    return (front == 0 && rear == n - 1) ||
+
+           (front == rear + 1);
+
+}
+
+void insertFront()
+
+{
+
+    int x;
+
+    if (isFull())
+
+    {
+
+        cout << "Deque Full\n";
+
+        return;
+
+    }
+
+    cout << "Enter item: ";
+
+    cin >> x;
+
+    if (front == -1)
+
+        front = rear = 0;
+
+    else if (front == 0)
+
+        front = n - 1;
+
+    else
+
+        front--;
+
+    dq[front] = x;
+
+    cout << "Inserted\n";
+
+}
+
+void insertRear()
+
+{
+
+    int x;
+
+    if (isFull())
+
+    {
+
+        cout << "Deque Full\n";
+
+        return;
+
+    }
+
+    cout << "Enter item: ";
+
+    cin >> x;
+
+    if (front == -1)
+
+        front = rear = 0;
+
+    else if (rear == n - 1)
+
+        rear = 0;
+
+    else
+
+        rear++;
+
+    dq[rear] = x;
+
+    cout << "Inserted\n";
+
+}
+
+void deleteFront()
+
+{
+
+    if (front == -1)
+
+    {
+
+        cout << "Deque Empty\n";
+
+        return;
+
+    }
+
+    cout << "Deleted: " << dq[front] << endl;
+
+    if (front == rear)
+
+        front = rear = -1;
+
+    else if (front == n - 1)
+
+        front = 0;
+
+    else
+
+        front++;
+
+}
+
+void deleteRear()
+
+{
+
+    if (front == -1)
+
+    {
+
+        cout << "Deque Empty\n";
+
+        return;
+
+    }
+
+    cout << "Deleted: " << dq[rear] << endl;
+
+    if (front == rear)
+
+        front = rear = -1;
+
+    else if (rear == 0)
+
+        rear = n - 1;
+
+    else
+
+        rear--;
+
+}
+
+void display()
+
+{
+
+    if (front == -1)
+
+    {
+
+        cout << "Deque Empty\n";
+
+        return;
+
+    }
+
+    cout << "Items: ";
+
+    int i = front;
+
+    while (true)
+
+    {
+
+        cout << dq[i] << " ";
+
+        if (i == rear)
+
+            break;
+
+        i = (i + 1) % n;
+
+    }
+
+    cout << endl;
+
+}
+
+int main()
+
+{
+
+    int type, ch;
+
+    cout << "Enter deque size (max 100): ";
+
+    cin >> n;
+
+    if (n < 1 || n > 100)
+
+    {
+
+        cout << "Invalid size\n";
+
+        return 0;
+
+    }
+
+    cout << "\n1. Input Restricted Deque";
+
+    cout << "\n2. Output Restricted Deque";
+
+    cout << "\nSelect type: ";
+
+    cin >> type;
+
+    if (type != 1 && type != 2)
+
+    {
+
+        cout << "Invalid type\n";
+
+        return 0;
+
+    }
+
+    do
+
+    {
+
+        cout << "\n--- Shopping Mall Deque ---\n";
+
+        cout << "1. Insert at Rear\n";
+
+        if (type == 1)
+
+        {
+
+            cout << "2. Delete from Front\n";
+
+            cout << "3. Delete from Rear\n";
+
+        }
+
+        else
+
+        {
+
+            cout << "2. Insert at Front\n";
+
+            cout << "3. Delete from Front\n";
+
+            cout << "4. Delete from Rear\n";
+
+        }
+
+        cout << "5. Display\n";
+
+        cout << "6. Exit\n";
+
+        cout << "Enter choice: ";
+
+        cin >> ch;
+
+        if (type == 1)
+
+        {
+
+            switch (ch)
+
+            {
+
+                case 1: insertRear(); break;
+
+                case 2: deleteFront(); break;
+
+                case 3: deleteRear(); break;
+
+                case 5: display(); break;
+
+                case 6: cout << "Exit\n"; break;
+
+                default: cout << "Invalid choice\n";
+
+            }
+
+        }
+
+        else
+
+        {
+
+            switch (ch)
+
+            {
+
+                case 1: insertRear(); break;
+
+                case 2: insertFront(); break;
+
+                case 3: deleteFront(); break;
+
+                case 4: deleteRear(); break;
+
+                case 5: display(); break;
+
+                case 6: cout << "Exit\n"; break;
+
+                default: cout << "Invalid choice\n";
+
+            }
+
+        }
+
+    } while (ch != 6);
+
+    return 0;
+
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+9. DEQUE USING ARRAY
+1. Start.
+2. Accept the size of the deque and its type.
+3. Initialize front and rear to -1.
+4. For insertion at front or rear, first check whether the deque is full.
+5. Insert the element and update front or rear using circular movement.
+6. For deletion at front or rear, check whether the deque is empty.
+7. Delete the element and update front or rear.
+8. If the last element is deleted, set front and rear to -1.
+9. Display the elements from front to rear.
+10. Repeat until Exit is selected.
+11. Stop.
+
+
+==============================================================================
+PRACTICAL 10
+10th as searching and sorting.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student{
+public:
+    int roll;
+    string name;
+    float sgpa;
+    string dept;
+};
+
+Student s[15] = {
+    {69, "Satyam", 8.4, "Computer"},
+    {63, "Yash", 8.7, "IT"},
+    {72, "Prashant", 8.5, "Mechanical"},
+    {60, "Aditya", 9.0, "Computer"},
+    {71, "Aditya", 8.3, "ENTC"},
+    {58, "Nimesh", 8.5, "Computer"},
+    {70, "Vinayak", 7.5, "IT"},
+    {56, "Pranav", 9.8, "Computer"},
+    {75, "Pratik", 8.0, "Mechanical"},
+    {10, "Arnav", 9.6, "Computer"},
+    {41, "Aryan", 8.3, "IT"},
+    {52, "Mohit", 9.1, "Computer"},
+    {33, "Shiva", 7.7, "ENTC"},
+    {14, "Dhiraj", 8.7, "Computer"},
+    {17, "Nikhil", 9.3, "IT"}
+};
+
+int n = 15;
+
+void swap(Student &a, Student &b){
+    Student temp = a;
+    a = b;
+    b = temp;
+}
+
+void display(Student s[], int n){
+    cout << "\nRoll\tName\tSGPA\tDepartment\n";
+    for (int i = 0; i < n; i++)
+        cout << s[i].roll << "\t" << s[i].name << "\t"
+             << s[i].sgpa << "\t" << s[i].dept << endl;
+}
+
+void bubbleSort(Student s[], int n){
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - i - 1; j++)
+            if (s[j].roll > s[j + 1].roll)
+                swap(s[j], s[j + 1]);
+    display(s, n);
+}
+
+void insertionSort(Student s[], int n){
+    for (int i = 1; i < n; i++){
+        Student key = s[i];
+        int j = i - 1;
+        while (j >= 0 && s[j].name > key.name){
+            s[j + 1] = s[j];
+            j--;
+        }
+        s[j + 1] = key;
+    }
+    display(s, n);
+}
+
+void shellSort(Student s[], int n){
+    for (int gap = n / 2; gap > 0; gap /= 2){
+        for (int i = gap; i < n; i++){
+            Student temp = s[i];
+            int j = i;
+            while (j >= gap && s[j - gap].sgpa < temp.sgpa){
+                s[j] = s[j - gap];
+                j -= gap;
+            }
+            s[j] = temp;
+        }
+    }
+    cout << "\nTop 10 Toppers:\n";
+    cout << "Roll\tName\tSGPA\tDepartment\n";
+    for (int i = 0; i < n && i < 10; i++)
+        cout << s[i].roll << "\t" << s[i].name << "\t"
+             << s[i].sgpa << "\t" << s[i].dept << endl;
+}
+
+void quickSort(Student s[], int low, int high){
+    if (low >= high)
+        return;
+
+    float pivot = s[high].sgpa;
+    int i = low - 1;
+
+    for (int j = low; j < high; j++){
+        if (s[j].sgpa > pivot){
+            i++;
+            swap(s[i], s[j]);
+        }
+    }
+
+    swap(s[i + 1], s[high]);
+    int p = i + 1;
+
+    quickSort(s, low, p - 1);
+    quickSort(s, p + 1, high);
+}
+
+void linearSearch(Student s[], int n){
+    float key;
+    bool found = false;
+    cout << "Enter SGPA to search: ";
+    cin >> key;
+    for (int i = 0; i < n; i++){
+        if (s[i].sgpa == key){
+            cout << s[i].roll << "\t" << s[i].name << "\t"
+                 << s[i].sgpa << "\t" << s[i].dept << endl;
+            found = true;
+        }
+    }
+    if (!found)
+        cout << "Student not found.\n";
+}
+
+void binarySearch(Student s[], int n){
+    string key;
+    int low = 0, high = n - 1, mid;
+    bool found = false;
+    cout << "Enter student name to search: ";
+    cin >> key;
+    while (low <= high){
+        mid = (low + high) / 2;
+        if (s[mid].name == key){
+            int i = mid;
+            while (i > 0 && s[i - 1].name == key)
+                i--;
+            while (i < n && s[i].name == key){
+                cout << s[i].roll << "\t" << s[i].name << "\t"
+                     << s[i].sgpa << "\t" << s[i].dept << endl;
+                found = true;
+                i++;
+            }
+            break;
+        }
+        else if (s[mid].name < key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    if (!found)
+        cout << "Student not found.\n";
+}
+
+void fibonacciSearch(Student s[], int n){
+    for (int i = 1; i < n; i++){
+        Student key = s[i];
+        int j = i - 1;
+        while (j >= 0 && s[j].dept > key.dept){
+            s[j + 1] = s[j];
+            j--;
+        }
+        s[j + 1] = key;
+    }
+
+    string key;
+    cout << "Enter department to search: ";
+    cin >> key;
+
+    int fib2 = 0, fib1 = 1, fib = fib2 + fib1;
+    int offset = -1;
+    bool found = false;
+
+    while (fib < n){
+        fib2 = fib1;
+        fib1 = fib;
+        fib = fib2 + fib1;
+    }
+
+    while (fib > 1){
+        int i = offset + fib2;
+        if (i >= n)
+            i = n - 1;
+
+        if (s[i].dept < key){
+            fib = fib1;
+            fib1 = fib2;
+            fib2 = fib - fib1;
+            offset = i;
+        }
+        else if (s[i].dept > key){
+            fib = fib2;
+            fib1 = fib1 - fib2;
+            fib2 = fib - fib1;
+        }
+        else {
+            while (i > 0 && s[i - 1].dept == key)
+                i--;
+            while (i < n && s[i].dept == key){
+                cout << s[i].roll << "\t" << s[i].name << "\t"
+                     << s[i].sgpa << "\t" << s[i].dept << endl;
+                found = true;
+                i++;
+            }
+            break;
+        }
+    }
+
+    if (!found && fib1 && offset + 1 < n &&
+        s[offset + 1].dept == key){
+        int i = offset + 1;
+        while (i < n && s[i].dept == key){
+            cout << s[i].roll << "\t" << s[i].name << "\t"
+                 << s[i].sgpa << "\t" << s[i].dept << endl;
+            found = true;
+            i++;
+        }
+    }
+
+    if (!found)
+        cout << "Student not found.\n";
+}
+
+int main(){
+    int choice;
+    do{
+        cout << "\n--- Student Database ---\n";
+        cout << "1. Display Students\n";
+        cout << "2. Bubble Sort by Roll Number\n";
+        cout << "3. Insertion Sort by Name\n";
+        cout << "4. Shell Sort - Top 10 Toppers\n";
+        cout << "5. Linear Search by SGPA\n";
+        cout << "6. Binary Search by Name\n";
+        cout << "7. Fibonacci Search by Department\n";
+        cout << "8. Quick Sort by SGPA\n";
+        cout << "9. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice){
+            case 1:
+                display(s, n);
+                break;
+            case 2:
+                bubbleSort(s, n);
+                break;
+            case 3:
+                insertionSort(s, n);
+                break;
+            case 4:
+                shellSort(s, n);
+                break;
+            case 5:
+                linearSearch(s, n);
+                break;
+            case 6:
+                insertionSort(s, n);
+                binarySearch(s, n);
+                break;
+            case 7:
+                fibonacciSearch(s, n);
+                break;
+            case 8:
+                quickSort(s, 0, n - 1);
+                display(s, n);
+                break;
+            case 9:
+                cout << "Program ended.\n";
+                break;
+            default:
+                cout << "Invalid choice.\n";
+        }
+    } while (choice != 9);
+
+    return 0;
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+10. STUDENT DATABASE USING SORTING AND SEARCHING
+1. Start.
+2. Store student roll number, name, SGPA and department in an array.
+3. Display the student records.
+4. Apply Bubble Sort to arrange students by roll number.
+5. Apply Insertion Sort to arrange students by name.
+6. Apply Shell Sort to arrange students by SGPA in descending order and display the top 10.
+7. Apply Linear Search to find students with the entered SGPA.
+8. Sort by name and apply Binary Search to find students by name.
+9. Sort by department and apply Fibonacci Search to find students by department.
+10. Apply Quick Sort to arrange students by SGPA in descending order.
+11. Display the required results and repeat the menu until Exit is selected.
+12. Stop.
+
+
+==============================================================================
+PRACTICAL 11
+11th as hashing.cpp
+==============================================================================
+
+SOURCE CODE:
+------------------------------------------------------------------------------
+#include <iostream>
+using namespace std;
+
+#define SIZE1 6
+#define SIZE2 20
+#define SIZE3 11
+
+class Node
+{
+public:
+    int data;
+    Node *next;
+
+    Node(int x)
+    {
+        data = x;
+        next = NULL;
+    }
+};
+
+void linearProbing()
+{
+    int hash[SIZE1];
+
+    for(int i = 0; i < SIZE1; i++)
+    {
+        hash[i] = -1;
+    }
+
+    int n, key, index;
+
+    cout << "\nEnter number of flavours: ";
+    cin >> n;
+
+    if(n <= 0 || n > SIZE1)
+    {
+        cout << "Invalid number!";
+        return;
+    }
+
+    for(int i = 0; i < n; i++)
+    {
+        cout << "Enter flavour key: ";
+        cin >> key;
+
+        index = key % SIZE1;
+
+        while(hash[index] != -1)
+        {
+            index = (index + 1) % SIZE1;
+        }
+
+        hash[index] = key;
+    }
+
+    cout << "\nLinear Probing:\n";
+
+    for(int i = 0; i < SIZE1; i++)
+    {
+        cout << i << " --> ";
+
+        if(hash[i] == -1)
+            cout << "Empty";
+        else
+            cout << hash[i];
+
+        cout << endl;
+    }
+}
+
+void separateChaining()
+{
+    Node *hash[SIZE2];
+
+    for(int i = 0; i < SIZE2; i++)
+    {
+        hash[i] = NULL;
+    }
+
+    int arr[20] = {
+        33,56,78,12,10,67,89,99,100,23,
+        45,71,39,62,59,90,91,20,75,66
+    };
+
+    for(int i = 0; i < 20; i++)
+    {
+        int key = arr[i];
+        int index = key % SIZE2;
+
+        Node *newNode = new Node(key);
+
+        if(hash[index] == NULL)
+        {
+            hash[index] = newNode;
+        }
+        else
+        {
+            Node *temp = hash[index];
+
+            while(temp->next != NULL)
+            {
+                temp = temp->next;
+            }
+
+            temp->next = newNode;
+        }
+    }
+
+    cout << "\nSeparate Chaining:\n";
+
+    for(int i = 0; i < SIZE2; i++)
+    {
+        cout << i << " --> ";
+
+        Node *temp = hash[i];
+
+        while(temp != NULL)
+        {
+            cout << temp->data << " --> ";
+            temp = temp->next;
+        }
+
+        cout << "NULL" << endl;
+    }
+}
+
+void quadraticProbing()
+{
+    int hash[SIZE3];
+
+    for(int i = 0; i < SIZE3; i++)
+    {
+        hash[i] = -1;
+    }
+
+    int arr[SIZE3] = {
+        25,15,10,5,11,19,16,36,42,28,32
+    };
+
+    for(int i = 0; i < SIZE3; i++)
+    {
+        int key = arr[i];
+        int j;
+
+        for(j = 0; j < SIZE3; j++)
+        {
+            int index = (key % SIZE3 + j*j) % SIZE3;
+
+            if(hash[index] == -1)
+            {
+                hash[index] = key;
+                break;
+            }
+        }
+
+        if(j == SIZE3)
+        {
+            cout << "Cannot insert " << key << endl;
+        }
+    }
+
+    cout << "\nQuadratic Probing:\n";
+
+    for(int i = 0; i < SIZE3; i++)
+    {
+        cout << i << " --> ";
+
+        if(hash[i] == -1)
+            cout << "Empty";
+        else
+            cout << hash[i];
+
+        cout << endl;
+    }
+}
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        cout << "\n===== HASHING =====\n";
+        cout << "1. Linear Probing Without Replacement\n";
+        cout << "2. Separate Chaining\n";
+        cout << "3. Quadratic Probing Without Replacement\n";
+        cout << "4. Exit\n";
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch(choice)
+        {
+            case 1:
+                linearProbing();
+                break;
+
+            case 2:
+                separateChaining();
+                break;
+
+            case 3:
+                quadraticProbing();
+                break;
+
+            case 4:
+                cout << "Program ended.";
+                break;
+
+            default:
+                cout << "Invalid choice!";
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
+
+ALGORITHM:
+------------------------------------------------------------------------------
+11. HASHING TECHNIQUES
+1. Start.
+2. Create a hash table and initialize all positions as empty.
+3. For Linear Probing, calculate the index using key modulo table size.
+4. If the position is occupied, check the next position until an empty position is found.
+5. For Separate Chaining, calculate the index and insert the key into the linked list at that index.
+6. For Quadratic Probing, calculate the index using (key modulo table size + j*j) modulo table size.
+7. If the position is occupied, increase j and try the next quadratic position.
+8. Display the hash table.
+9. Repeat the menu until Exit is selected.
+10. Stop.
+
